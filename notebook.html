@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon Nam · Notebook</title>
+<meta name="claude:search" content="A personal homepage for a high-school math student drawn as a page of a graph-paper notebook: handwritten headings in blue pen, red margin line and hand-drawn circles, yellow highlighter, a taped-in drawing and pencil-hatched bar chart. Covers a number theory paper on powerful numbers, an NBA shot-quality model and a nonprofit of math puzzle kits. Also called a sketchbook, lab notebook or bullet-journal style site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fcfcf8,#11151e);--grid:light-dark(#dbe6f3,#1b2232);--ink:light-dark(#1d1f24,#e7e9ef);--mute:light-dark(#555a66,#a5abb9);--pen:light-dark(#1f3fb0,#93b2ff);--red:light-dark(#d4302a,#ff7c72);--hl:light-dark(#fff06a,#5e5416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+main{max-width:980px;margin:0 auto;padding:clamp(80px,7vw,88px) max(18px,4vw) 64px max(64px,9vw);position:relative}
+main::before{content:"";position:absolute;top:0;bottom:0;left:max(44px,6.5vw);width:2px;background:var(--red);opacity:.7}
+.hand{font-family:Caveat,"Comic Sans MS",cursive}
+h1,h2{font-family:Caveat,"Comic Sans MS",cursive;color:var(--pen);font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(40px,5vw,52px)}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--pen);text-decoration-thickness:2px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;padding:0 2px}
+.date{position:absolute;left:calc(-1 * max(58px,7.6vw));top:6px;font-family:Caveat,cursive;color:var(--red);font-size:22px;transform:rotate(-6deg)}
+section{margin-top:clamp(56px,8vw,96px);position:relative}
+@media(max-width:960px){.date{position:static;display:inline-block;margin-bottom:6px}}
+.view{position:absolute;top:16px;right:max(16px,2vw);z-index:2;display:flex;border:2px solid var(--pen);border-radius:12px 16px 11px 18px/16px 11px 18px 12px;overflow:hidden;background:var(--paper);font-family:Caveat,"Comic Sans MS",cursive;font-size:22px;line-height:1}
+.view a{display:flex;align-items:center;min-height:36px;padding:0 14px;text-decoration:none;color:var(--pen)}
+.view a[aria-current]{background:var(--pen);color:var(--paper)}
+.view a:not([aria-current]):hover{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="view" aria-label="Site style"><a href="index.html">Paper</a><a href="notebook.html" aria-current="page">Notebook</a></nav>
+<main>
+
+<style>
+header h1{font-size:clamp(52px,8vw,64px)}
+.squig{display:block;width:min(340px,70%);height:18px;margin:2px 0 18px;color:var(--red)}
+.who{font-size:18px;color:var(--mute);margin-bottom:18px}
+.lede{font-size:19px}
+nav.idx{display:flex;flex-wrap:wrap;gap:4px 22px;font-family:Caveat,cursive;font-size:26px;margin:10px 0 0}
+nav.idx a{text-decoration:none;padding:4px 0}
+nav.idx a::before{content:"→ ";color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.nums{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;font-family:Caveat,cursive;font-size:clamp(17px,1.9vw,22px);text-align:center;line-height:1}
+@media(max-width:520px){.nums{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.nums button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;display:grid;place-items:center;color:var(--mute);border-radius:4px}
+.nums button:focus-visible{outline:2px solid var(--red)}
+.nums button.c{color:var(--ink);font-weight:700}
+.nums button.c::after{content:"";position:absolute;inset:6% 2%;border:2px solid var(--red);border-radius:52% 46% 55% 48%/50% 56% 44% 52%;transform:rotate(-9deg)}
+.nums button.pair{background:var(--hl)}
+.nums button.sel{background:color-mix(in srgb,var(--pen) 18%,transparent)}
+.note{font-family:Caveat,cursive;font-size:25px;color:var(--pen);line-height:1.2;margin-top:12px;min-height:62px}
+.note small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:15px;color:var(--mute);margin-top:4px}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+<header class="hero">
+  <div>
+    <h1>Brandon Nam</h1>
+    <svg class="squig" viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C40 2,70 16,110 8 S180 4,220 10 S300 14,337 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="who">Student at Proof School · San Francisco</div>
+    <p class="lede">I like problems that are <mark>simple to state and hard to crack</mark>. This notebook has three of them: a theorem about powerful numbers, a model of NBA shot quality, and Math in a Box, free puzzle kits for kids living in shelters. There's also Proof Playground, where you can click through the theorem yourself.</p>
+    <nav class="idx" aria-label="Sections"><a href="#research">powerful numbers</a><a href="#play">proof playground</a><a href="#shots">shot quality</a><a href="#box">math in a box</a><a href="#about">along the way</a></nav>
+  </div>
+  <figure style="margin:0">
+    <div class="nums" id="nums" role="group" aria-label="The numbers 1 to 125, powerful ones circled"></div>
+    <div class="note" id="note" aria-live="polite">8 = 2³, 9 = 3². Two in a row! Can there ever be three?<small>Powerful numbers are circled: every prime factor shows up at least twice. Tap a number to factor it.</small></div>
+  </figure>
+</header>
+
+<style>
+.thm{border:2.5px solid var(--pen);border-radius:14px 22px 12px 26px/24px 12px 22px 14px;padding:16px 20px;margin:20px 0;background:color-mix(in srgb,var(--paper) 85%,transparent);transform:rotate(-.4deg)}
+.thm b{font-family:Caveat,cursive;font-size:28px;color:var(--pen);display:block;line-height:1}
+.eq{font-size:clamp(17px,2vw,20px);margin:8px 0;overflow-x:auto;white-space:nowrap}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+@media(max-width:620px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cases div{border:2px dashed var(--mute);border-radius:10px;padding:10px 12px;font-size:15px;background:var(--paper)}
+.cases b{font-family:Caveat,cursive;font-size:30px;display:block;line-height:1}
+.cases .ok{border:2.5px solid var(--red)}
+.cases .ok b{color:var(--red)}
+.margin-note{font-family:Caveat,cursive;font-size:23px;color:var(--red);line-height:1.15;max-width:34ch;transform:rotate(-2deg);margin:16px 0}
+</style>
+<section id="research">
+  <span class="date">Dec '26</span>
+  <h2>Powerful Numbers: An Investigation</h2>
+  <p style="margin-top:14px">Catalan said 8 and 9 are the only consecutive perfect powers (Mihăilescu proved it in 2002). Erdős went further in 1975: <mark>no three consecutive powerful numbers exist</mark>. A proof was claimed in December 2026 and is still being checked. Tsz Ho Chan ruled out triples built around cubes. My paper extends that to odd prime exponents.</p>
+  <div class="thm">
+    <b>Theorem</b>
+    For every prime <i>r</i> ≡ 1 (mod 4), there are no three consecutive powerful numbers
+    <div class="eq"><i>x<sup>r</sup></i> − 1 = <i>p</i>³<i>y</i>², &nbsp;<i>x<sup>r</sup></i>, &nbsp;<i>x<sup>r</sup></i> + 1 = <i>q</i>³<i>z</i>²</div>
+    with <i>p</i>, <i>q</i> prime. <span class="hand" style="color:var(--red);font-size:22px">So also none for any exponent n ≥ 3 divisible by 3 or by a prime ≡ 1 (mod 4).</span>
+  </div>
+  <p>How: <i>x</i> has to be even, Ljunggren's theorem and gcd arguments split things into six subcases, and when <i>r</i> ≡ 1 (mod 4) every one of them dies. Squares can't differ by 2, a residue fails mod 8, or a lemma of Cohn finishes it.</p>
+  <div class="cases" aria-label="Status by r mod 8">
+    <div class="ok"><b>r ≡ 1</b>proved ✓</div>
+    <div class="ok"><b>r ≡ 5</b>proved ✓</div>
+    <div><b>r ≡ 3</b>one Pell case left: <i>u</i>² − <i>rv</i>² = −2</div>
+    <div><b>r ≡ 7</b>one Pell case left: <i>u</i>² − <i>rv</i>² = 2</div>
+  </div>
+  <p class="margin-note">My paper leaves r ≡ 3 (mod 4) as a conjecture. Pell equations have solutions, but maybe they never make powerful numbers?</p>
+  <p style="font-size:15px;color:var(--mute)">Early version (the r ≡ 5 mod 8 case) presented at MAA MathFest 2026, Boston. Revised December 2026. Thanks to Burton Newman for mentorship and Sam Vandervelde and Shelly Manber for review.</p>
+  <a href="https://hexagonmath.org/2612.04647v1">Read the paper (preprint on Hexagon)</a>
+</section>
+
+<style>
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.trip div{border:2px dashed var(--mute);border-radius:10px;padding:14px 6px 10px;background:var(--paper);font-size:15px}
+.trip b{font-family:Caveat,cursive;font-size:54px;line-height:1;display:block}
+.trip .ok{border:2.5px solid var(--red)}
+.trip .ok b{color:var(--red)}
+.todo{list-style:none;padding:0;margin:0 0 16px}
+.todo li{padding:3px 0 3px 1.6em;text-indent:-1.6em}
+.todo li::before{content:"→";display:inline-block;width:1.6em;text-indent:0;color:var(--red);font-weight:700}
+</style>
+<section id="play">
+  <span class="date">Dec '26</span>
+  <h2>Proof Playground</h2>
+  <div class="two" style="margin-top:14px">
+    <div>
+      <p>Interactive explainers of real math research. Instead of reading a proof, you <mark>click, type and test your way through it</mark>. The first one is a guide to my powerful numbers paper, and every calculator runs in your browser.</p>
+      <ul class="todo">
+        <li>Search for powerful neighbors up to 5 million</li>
+        <li>Test your own candidate triples</li>
+        <li>Follow the proof branch by branch</li>
+        <li>Try the case the paper leaves open</li>
+      </ul>
+      <p style="font-size:15px;color:var(--mute)">It also covers <a href="https://proofplayground.org/powerful-numbers/update/">OpenAI's December 14, 2026 preprint</a>, which claims a proof of the full conjecture.</p>
+      <a href="https://proofplayground.org/">proofplayground.org</a>
+    </div>
+    <figure style="margin:0">
+      <div class="trip"><div class="ok"><b>8</b>2³ ✓</div><div class="ok"><b>9</b>3² ✓</div><div><b>10</b>2 · 5 ✗</div></div>
+      <figcaption class="margin-note">Two in a row, then 10 breaks it: 2 and 5 each show up only once.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:16px 0}
+.stats b{font-family:Caveat,cursive;font-size:44px;color:var(--pen);line-height:1;display:block}
+.stats span{font-size:15px}
+.chart{padding:8px 0}
+.chart h3{font-family:Caveat,cursive;font-size:28px;color:var(--pen);margin:0 0 10px;font-weight:700}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.bar i{display:block;height:24px;border:2px solid var(--ink);border-radius:3px 6px 4px 5px;background:repeating-linear-gradient(-45deg,var(--ink) 0 1.5px,transparent 1.5px 7px);position:relative}
+.bar i.top{border-color:var(--red);background:repeating-linear-gradient(-45deg,var(--red) 0 1.5px,transparent 1.5px 6px)}
+.bar em{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-family:Caveat,cursive;font-style:normal;font-size:21px;white-space:nowrap}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr)}.bar i{max-width:70%}}
+.award{font-family:Caveat,cursive;font-size:24px;color:var(--red);line-height:1.2;margin:10px 0 16px}
+</style>
+<section id="shots">
+  <span class="date">'25–'26</span>
+  <h2>Good shots, or good shooters?</h2>
+  <div class="two" style="margin-top:14px">
+    <div>
+      <p>When an NBA team scores, is it the shot or the shooter? I trained a LightGBM model on free, public data to <mark>separate the shot from the shooter</mark>. It estimates each shot's chance of going in from its location, type, timing and the opponent's past defense. SPOE is how many more points a player scores than the model expects from the same shots.</p>
+      <div class="stats">
+        <div><b>0.665</b><span>AUC, full model (location alone: 0.643)</span></div>
+        <div><b>~57%</b><span>of the gap between shooters is lasting skill</span></div>
+        <div><b>~42%</b><span>of 2024–25 team win spread explained by shot-based expected wins</span></div>
+        <div><b>2.51M</b><span>shots in the data</span></div>
+      </div>
+      <p class="award">★ Silver Medal, IAI²O Global Final (AI for Science)<br>★ Full-paper round, MIT Sloan Sports Analytics Conference 2027</p>
+      <a href="https://bnamm1.github.io/nba-shot-quality/">Explore the project site</a>
+    </div>
+    <figure class="chart" style="margin:0">
+      <h3>Best shot-makers, 2024–25 (SPOE)</h3>
+      <div id="bars"></div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.polaroid{background:light-dark(#fff,#1b202b);padding:14px 14px 12px;box-shadow:0 10px 24px rgba(0,0,0,.15);transform:rotate(1.8deg);position:relative;max-width:460px}
+.polaroid::before{content:"";position:absolute;top:-14px;left:40%;width:110px;height:28px;background:light-dark(rgba(255,230,140,.75),rgba(140,120,50,.6));transform:rotate(-4deg)}
+.polaroid svg{display:block;width:100%;height:auto}
+.polaroid figcaption{font-family:Caveat,cursive;font-size:22px;text-align:center;margin-top:6px}
+.kit h3{font-family:Caveat,cursive;font-size:26px;color:var(--pen);margin:16px 0 4px}
+.kit ul{list-style:none;padding:0;margin:0;columns:2;column-gap:20px;font-size:16px}
+.kit li::before{content:"✓ ";color:var(--red);font-weight:700}
+.figs{display:flex;flex-wrap:wrap;gap:12px 28px;margin:18px 0}
+.figs b{font-family:Caveat,cursive;font-size:44px;color:var(--pen);line-height:1;display:block}
+.figs span{font-size:14px;color:var(--mute)}
+</style>
+<section id="box">
+  <span class="date">2026</span>
+  <h2>Math in a Box</h2>
+  <div class="two" style="margin-top:14px">
+    <div>
+      <p>Math festivals are full of puzzles, games and surprising proofs, but kids living in shelters rarely get to one. So we put it in a box. Free kits for children experiencing homelessness in San Francisco, ages 7 to 12, built for <mark>no internet, no tutor, no classroom, not even a table</mark>.</p>
+      <p>Each kit has laser-cut birch plywood puzzles (cut at Sequoia Fabrica), a booklet that explains each game and the math behind it, and paper puzzles in a dry-erase sleeve. I founded it as my Davidson Young Scholars Ambassador project and co-lead it with curriculum lead Aria Krishnamoorthy.</p>
+      <div class="figs">
+        <div><b>12</b><span>puzzles in two kits</span></div>
+        <div><b>$3,000</b><span>in grants</span></div>
+        <div><b>100</b><span>kits: the 2026 goal</span></div>
+      </div>
+      <a href="https://mathinabox.org/">mathinabox.org</a>
+    </div>
+    <div>
+      <figure class="polaroid" style="margin:0 0 10px">
+        <svg viewBox="0 0 420 220" role="img" aria-label="Drawing of a plywood Tower of Hanoi">
+          <defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dcab"/><stop offset="1" stop-color="#dcb877"/></linearGradient></defs>
+          <rect width="420" height="220" fill="#2343c4"/>
+          <path d="M34 196 H404 L390 212 H48 Z" fill="rgba(0,0,0,.25)"/>
+          <rect x="16" y="168" width="388" height="26" rx="4" fill="#cfa660"/>
+          <rect x="16" y="158" width="388" height="14" rx="4" fill="url(#w)"/>
+          <g fill="#e3c48a"><rect x="92" y="48" width="12" height="114" rx="5"/><rect x="204" y="48" width="12" height="114" rx="5"/><rect x="316" y="48" width="12" height="114" rx="5"/></g>
+          <g fill="url(#w)" stroke="#8a5a24" stroke-width="1.5"><rect x="26" y="136" width="144" height="22" rx="7"/><rect x="40" y="114" width="116" height="22" rx="7"/><rect x="166" y="136" width="88" height="22" rx="7"/><rect x="292" y="136" width="60" height="22" rx="7"/></g>
+          <g fill="#7a4c1c" opacity=".45"><rect x="26" y="147" width="144" height="11" rx="5"/><rect x="40" y="125" width="116" height="11" rx="5"/><rect x="166" y="147" width="88" height="11" rx="5"/><rect x="292" y="147" width="60" height="11" rx="5"/></g>
+        </svg>
+        <figcaption>Tower of Hanoi, mid-solve. n discs take 2ⁿ − 1 moves.</figcaption>
+      </figure>
+      <div class="kit"><h3>Kit 1: puzzles &amp; games</h3><ul id="k1"></ul><h3>Kit 2: shapes &amp; sequences</h3><ul id="k2"></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.log{list-style:none;padding:0;margin:14px 0 0}
+.log li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px dashed var(--grid)}
+.log b{font-family:Caveat,cursive;font-size:22px;color:var(--red);font-weight:700;line-height:1.3}
+.sub{font-family:Caveat,cursive;font-size:30px;color:var(--pen);margin:24px 0 0;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:2px solid var(--pen);border-radius:16px 10px 14px 12px;padding:3px 12px;font-size:15px;background:var(--paper)}
+footer{margin-top:72px;font-family:Caveat,cursive;font-size:30px;color:var(--pen)}
+footer small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:14px;color:var(--mute)}
+</style>
+<section id="about">
+  <span class="date">so far</span>
+  <h2>Along the way</h2>
+  <div class="two">
+    <div>
+      <h3 class="sub">Wins &amp; papers</h3>
+      <ul class="log">
+        <li><b>2026</b><span>Silver Medal, International AI Innovation Olympiad Global Final, AI for Science</span></li>
+        <li><b>2026</b><span>MIT Sloan Sports Analytics Conference 2027, full-paper round</span></li>
+        <li><b>2026</b><span>MAA MathFest poster, Research in Motion session</span></li>
+        <li><b>2026</b><span>BMT: distinguished honorable mention in Calculus and Discrete; 4th-place team</span></li>
+        <li><b>2025</b><span>BAMO 8, second place · ARML, 12th-place team · BmMT, first-place team</span></li>
+        <li><b>2023–25</b><span>MMT, first-place team · MATHCOUNTS, chapter first-place team</span></li>
+        <li><b>2023–26</b><span>AIME qualifier</span></li>
+        <li><b>cs</b><span>USACO Gold · Virginia Tech HS Programming Contest, 6th-place team</span></li>
+      </ul>
+      <h3 class="sub">Summers</h3>
+      <ul class="log">
+        <li><b>2026</b><span>Ross Mathematics Program</span></li>
+        <li><b>2023</b><span>MathPath</span></li>
+        <li><b>2021–25</b><span>Campersand; TA for Generating Functions in 2025</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="sub">Courses at Proof School</h3>
+      <div class="chips" id="courses"></div>
+      <h3 class="sub">Also</h3>
+      <p style="margin-top:10px">Student coach for the Proof School MATHCOUNTS club and co-founder of the Cubing Club. Four years of AAU basketball, which is how I got into data. Board games, graphic novels, Latin. I code in Python, C++ and Java.</p>
+      <p><a href="https://github.com/bnamm1">github.com/bnamm1</a></p>
+    </div>
+  </div>
+</section>
+<footer>— Brandon<small>© 2026 Brandon Nam</small></footer>
+</main>
+
+<script>
+{
+  const sup = n => String(n).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const fac = n => { const f = []; let m = n; for (let p = 2; p * p <= m; p++) { let e = 0; while (m % p === 0) { m /= p; e++; } if (e) f.push([p, e]); } if (m > 1) f.push([m, 1]); return f; };
+  const isP = n => n === 1 || fac(n).every(([, e]) => e >= 2);
+  const nums = document.getElementById('nums'), note = document.getElementById('note');
+  const c = [];
+  for (let n = 1; n <= 125; n++) c.push(`<button type="button" data-n="${n}" class="${isP(n) ? 'c' : ''}${n === 8 || n === 9 ? ' pair' : ''}" aria-label="${n}">${n}</button>`);
+  nums.innerHTML = c.join('');
+  nums.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    nums.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel');
+    const n = +b.dataset.n, f = fac(n);
+    let head, sub;
+    if (n === 1) { head = '1: powerful by convention'; sub = 'It has no prime factors at all.'; }
+    else {
+      head = `${n} = ${f.map(([p, e]) => p + (e > 1 ? sup(e) : '')).join(' · ')}`;
+      const once = f.filter(([, e]) => e === 1).map(([p]) => p);
+      sub = once.length ? `Not powerful: ${once.join(' and ')} ${once.length > 1 ? 'show' : 'shows'} up only once.` : (f.reduce((g, [, e]) => gcd(g, e), 0) > 1 ? 'Powerful, and a perfect power.' : 'Powerful, but not a perfect power.');
+    }
+    note.textContent = head;
+    const s = document.createElement('small'); s.textContent = sub; note.append(s);
+  });
+
+  const spoe = [['Nikola Jokić', 294.2], ['Kevin Durant', 211.6], ['Shai Gilgeous-Alexander', 181.5], ['Payton Pritchard', 177.4], ['Zach LaVine', 167.9]];
+  document.getElementById('bars').innerHTML = spoe.map(([n, v], i) => `<div class="bar"><span>${n}</span><i class="${i ? '' : 'top'}" style="width:${(v / 294.2 * 76).toFixed(1)}%"><em>+${v}</em></i></div>`).join('');
+
+  const k1 = ['Tower of Hanoi', 'Hat Tiles', 'Chomp', 'Staircases', 'KenKen', 'Rectangles'];
+  const k2 = ['Area of a Circle', 'Fibonacci Squares', 'Spectre Tiles', 'Tangrams', 'Gerrymandering', 'Yin Yang'];
+  document.getElementById('k1').innerHTML = k1.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('k2').innerHTML = k2.map(x => `<li>${x}</li>`).join('');
+
+  const courses = ['Mathematical Cryptography', 'Model-Theoretic Logics', 'Complex Analysis', 'Stochastic Processes', 'Point-Set Topology', 'Non-Euclidean Geometry', 'Abstract Algebra', 'Multivariable Calculus', 'Number Theory III', 'Probabilistic Method', 'Finite Fields', 'Dynamics of Differential Equations', 'Game Theory', 'The Gamma Function'];
+  document.getElementById('courses').innerHTML = courses.map(x => `<span>${x}</span>`).join('');
+}
+</script>
+</body>
+</html>

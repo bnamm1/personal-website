@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon Nam</title>
+<meta name="claude:search" content="A personal homepage for a high-school math student laid out like a typeset math paper: title block, abstract, numbered sections with definitions, theorems and proof sketches, figures, a booktabs-style table and a reference list. Covers a number theory result on powerful numbers, an NBA shot-quality model and a nonprofit of math puzzle kits. Black serif type on white, like a LaTeX article or arXiv preprint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#121212,#e9e8e4);--mute:light-dark(#575757,#a3a3a0);--rule:light-dark(#121212,#d9d8d4);--soft:light-dark(#ececec,#2a2a2d);--acc:light-dark(#1a3db8,#93a9ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "STIX Two Text","Times New Roman",Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums}
+main{max-width:740px;margin:0 auto;padding:clamp(80px,9vw,96px) max(20px,4vw) 72px}
+h2{font-size:clamp(22px,2.6vw,26px);font-weight:700;line-height:1.15;margin:52px 0 14px}
+h2 span{display:inline-block;width:1.6em}
+p{margin:0 0 .9em;text-align:justify;hyphens:auto}
+a{color:var(--acc);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.go{margin:-6px 0 16px;text-align:left;hyphens:none;font-weight:600}
+.go a{display:inline-block;padding:4px 0}
+.cite{text-decoration:none}
+.cite:hover{text-decoration:underline}
+.refs li:target{background:var(--soft)}
+.env{margin:16px 0}
+.env b{font-weight:700}
+.env.it{font-style:italic}
+.env.it b,.env.it .r{font-style:normal}
+.qed{float:right;margin-left:8px}
+figure{margin:28px 0;text-align:center}
+figcaption{font-size:15px;margin-top:10px;text-align:left;color:var(--ink)}
+figcaption b{font-weight:700}
+.scroll{overflow-x:auto}
+.view{position:absolute;top:16px;right:max(16px,2vw);z-index:2;display:flex;border:1px solid var(--rule);background:var(--bg);font-size:15px}
+.view a{display:flex;align-items:center;min-height:36px;padding:0 14px;text-decoration:none;color:var(--ink)}
+.view a[aria-current]{background:var(--ink);color:var(--bg)}
+.view a:not([aria-current]):hover{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="view" aria-label="Site style"><a href="index.html" aria-current="page">Paper</a><a href="notebook.html">Notebook</a></nav>
+<main>
+
+<style>
+.title{text-align:center;margin-bottom:34px}
+.title h1{font-size:clamp(38px,6vw,48px);font-weight:400;line-height:1.05;margin:0 0 14px}
+.title div{font-size:18px}
+.title .d{margin-top:10px;font-size:16px}
+.abs{margin:0 auto;max-width:600px;font-size:16px}
+.abs h3{text-align:center;font-size:16px;font-weight:700;margin:0 0 6px}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:15px;margin-top:18px}
+.toc a{padding:6px 0}
+</style>
+<header class="title">
+  <h1>Brandon Nam</h1>
+  <div>Proof School, San Francisco</div>
+  <div class="d"><a href="https://github.com/bnamm1">github.com/bnamm1</a> · December 2026</div>
+</header>
+<section class="abs" aria-label="Abstract">
+  <h3>Abstract</h3>
+  <p>I am a student who likes problems that are simple to state and hard to crack. This page collects three of them: a theorem about three consecutive powerful numbers (§1), with Proof Playground as its interactive companion (§2); a model that separates good shots from good shooters in the NBA (§3); and Math in a Box, free math kits for children living in shelters (§4). Outside math I play basketball (four years of AAU), follow baseball statistics, solve cubes, play board games, read graphic novels and study Latin.</p>
+  <nav class="toc" aria-label="Sections"><a href="#s1">§1 Powerful numbers</a><a href="#s2">§2 Proof Playground</a><a href="#s3">§3 Shot quality</a><a href="#s4">§4 Math in a Box</a><a href="#s5">§5 Activities</a><a href="#refs">References</a></nav>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;max-width:600px;margin:0 auto}
+@media(max-width:520px){.grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.grid button{aspect-ratio:1;border:1px solid var(--soft);background:transparent;color:var(--mute);font:13px "STIX Two Text",serif;border-radius:0;padding:0;cursor:pointer}
+.grid button:hover{border-color:var(--ink);color:var(--ink)}
+.grid button.p{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.grid button.pair{outline:2px solid var(--acc);outline-offset:2px;border-radius:50%}
+.grid button.sel{outline:2px dashed var(--acc);outline-offset:2px}
+.read{max-width:600px;margin:12px auto 0;text-align:left;font-size:16px;min-height:52px;border-left:2px solid var(--acc);padding-left:12px}
+</style>
+<figure id="fig1">
+  <div class="grid" id="grid" role="group" aria-label="The integers 1 to 125, powerful numbers filled"></div>
+  <div class="read" id="read" aria-live="polite"><i>8</i> = 2³ and <i>9</i> = 3² are consecutive and both powerful. Tap any number to factor it.</div>
+  <figcaption><b>Figure 1.</b> The integers 1 to 125, with powerful numbers filled. Pairs of consecutive powerful numbers are infinite in number (Golomb); no triple has ever been found.</figcaption>
+</figure>
+
+<style>
+.status{width:100%;border-collapse:collapse;font-size:16px;text-align:left}
+.status th,.status td{padding:8px 10px;vertical-align:top}
+.status thead th{border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:600}
+.status tbody tr:last-child td{border-bottom:2px solid var(--rule)}
+.status td:first-child{white-space:nowrap}
+.status .ok{font-weight:700}
+.status .ok::before{content:"■ ";color:var(--ink)}
+.status .op::before{content:"□ "}
+</style>
+<section id="s1">
+  <h2><span>1</span>Powerful numbers</h2>
+  <p class="go">Read the paper: <a href="https://hexagonmath.org/2612.04647v1">hexagon:2612.04647v1</a></p>
+  <p class="env"><b>Definition 1.1.</b> A positive integer <i>n</i> is <i>powerful</i> if <i>p</i>² | <i>n</i> for every prime <i>p</i> | <i>n</i>. Equivalently, <i>n</i> = <i>a</i>²<i>b</i>³ with <i>b</i> squarefree.</p>
+  <p>Catalan conjectured, and Mihăilescu proved in 2002, that 8 and 9 are the only consecutive perfect powers. Powerful numbers are a natural relaxation, and Erdős conjectured in 1975 that no three of them are ever consecutive. A proof was claimed in December 2026 and is still being checked. Tsz Ho Chan settled one family: there are no triples <i>x</i>³ − 1 = <i>p</i>³<i>y</i>², <i>x</i>³, <i>x</i>³ + 1 = <i>q</i>³<i>z</i>² with <i>p</i>, <i>q</i> prime. My paper <a class="cite" href="#ref1">[1]</a> carries this from cubes to odd prime exponents <i>r</i>.</p>
+  <p class="env it"><b>Theorem 1.2.</b> For every prime <i>r</i> ≡ 1 (mod 4), there are no three consecutive powerful numbers of the form</p>
+  <p style="text-align:center;font-size:18px" class="scroll"><i>x<sup>r</sup></i> − 1 = <i>p</i>³<i>y</i>², &ensp; <i>x<sup>r</sup></i>, &ensp; <i>x<sup>r</sup></i> + 1 = <i>q</i>³<i>z</i>²</p>
+  <p class="env it">with <i>p</i>, <i>q</i> prime and <i>x</i>, <i>y</i>, <i>z</i> positive integers.</p>
+  <p class="env"><i>Proof idea.</i> Since 4<i>n</i> + 2 is never powerful, <i>x</i> must be even, and Ljunggren's theorem on when <i>x</i><sup><i>r</i>−1</sup> + ⋯ + 1 is a square, together with the fact that two squares never differ by 2, forces <i>x</i> ≡ ±1 (mod <i>r</i>). A gcd argument splits each of the two cases into three subcases. When <i>r</i> ≡ 1 (mod 4), every subcase dies: two squares can't differ by 2, a residue fails mod 8, or a lemma of Cohn rules it out. <span class="qed">∎</span></p>
+  <p class="env it"><b>Corollary 1.3.</b> <span class="r">No such triple exists for any exponent <i>n</i> ≥ 3 divisible by 3 or by a prime ≡ 1 (mod 4).</span></p>
+  <figure>
+    <div class="scroll">
+    <table class="status">
+      <thead><tr><th><i>r</i> mod 8</th><th>Examples</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>17, 41, 73</td><td class="ok">Proved (Theorem 1.2)</td></tr>
+        <tr><td>5</td><td>5, 13, 29, 37</td><td class="ok">Proved (Theorem 1.2)</td></tr>
+        <tr><td>3</td><td>3, 11, 19</td><td class="op"><i>r</i> = 3 by Chan; for <i>r</i> &gt; 3 only one subcase is left, <i>u</i>² − <i>rv</i>² = −2</td></tr>
+        <tr><td>7</td><td>7, 23, 31</td><td class="op">Only one subcase is left, <i>u</i>² − <i>rv</i>² = 2</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption><b>Figure 2.</b> Status by the residue of <i>r</i> mod 8. For <i>r</i> ≡ 3 (mod 4), four of the six subcases are still impossible; any surviving triple must come from a Pell equation.</figcaption>
+  </figure>
+  <p class="env"><b>Remark 1.4.</b> The Pell equations have solutions (for instance <i>u</i>² − 7<i>v</i>² = 2 at (3, 1)), so they give necessary but not sufficient conditions. I state the case <i>r</i> ≡ 3 (mod 4) as a conjecture. An early version of this work, covering <i>r</i> ≡ 5 (mod 8), was presented at MAA MathFest 2026 in Boston. I'm grateful to Burton Newman for mentorship and to Sam Vandervelde and Shelly Manber for technical review.</p>
+</section>
+
+<section id="s2">
+  <h2><span>2</span>Proof Playground</h2>
+  <p class="go">Try it: <a href="https://proofplayground.org/">proofplayground.org</a></p>
+  <p>Proof Playground <a class="cite" href="#ref2">[2]</a> publishes interactive explainers of real math research. Instead of reading a proof, you click, type and test your way through it, and every calculator runs in your browser. The first explainer is a companion to §1. It searches for pairs of powerful neighbors up to 5 million, tests any candidate triple you type in, walks through the proof branch by branch, and lets you try the case that the paper leaves open.</p>
+  <p class="env"><b>Remark 2.1.</b> The site also covers <a href="https://proofplayground.org/powerful-numbers/update/">OpenAI's preprint of December 14, 2026</a>, which claims a proof of the full conjecture.</p>
+</section>
+
+<style>
+.auc{width:100%;border-collapse:collapse;font-size:16px}
+.auc th,.auc td{padding:7px 10px;text-align:left}
+.auc td:last-child,.auc th:last-child{text-align:right}
+.auc thead th{border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);font-weight:600}
+.auc tbody tr:last-child td{border-bottom:2px solid var(--rule)}
+.auc tr.m td{font-weight:700}
+.bars{max-width:560px;margin:0 auto;text-align:left}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:20px;background:var(--ink);position:relative}
+.bar i em{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-style:normal;white-space:nowrap}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}.bar i{max-width:80%}}
+</style>
+<section id="s3">
+  <h2><span>3</span>Good shots or good shooters?</h2>
+  <p class="go">Explore the project: <a href="https://bnamm1.github.io/nba-shot-quality/">bnamm1.github.io/nba-shot-quality</a></p>
+  <p>When an NBA team scores, two things are at work: the shot it created and the player who took it. Using only free, public data on 2.51 million shots, I trained a gradient-boosted model (LightGBM) to estimate each shot's chance of going in from its location, type, timing and the opponent's past defense. A player's SPOE is the gap between the points they actually score and the points the model expects from the same shots <a class="cite" href="#ref3">[3]</a>.</p>
+  <figure>
+    <div class="scroll">
+    <table class="auc">
+      <thead><tr><th>Model</th><th>AUC</th></tr></thead>
+      <tbody>
+        <tr><td>Shot location only</td><td>0.643</td></tr>
+        <tr><td>Location + game time</td><td>0.646</td></tr>
+        <tr class="m"><td>Full model</td><td>0.665</td></tr>
+        <tr><td>Full model + who is shooting</td><td>0.667</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <figcaption><b>Table 1.</b> How well each model ranks makes above misses (0.5 is a coin flip, 1 is perfect). The main model leaves the shooter out on purpose: it should grade the shot, not the player.</figcaption>
+  </figure>
+  <p>Two findings stand out. About 57% of the differences between shooters is lasting skill rather than luck, though a single season is usually too short to tell which is which. And expected wins built from both teams' shots account for about 42% of the spread in 2024–25 team records. The project won a Silver Medal at the 2026 International AI Innovation Olympiad Global Final (AI for Science) and advanced to the full-paper round of the 2027 MIT Sloan Sports Analytics Conference research papers competition.</p>
+  <figure>
+    <div class="bars" id="bars"></div>
+    <figcaption><b>Figure 3.</b> The five largest SPOE values of 2024–25, in points over the season.</figcaption>
+  </figure>
+</section>
+
+<style>
+.hanoi{max-width:420px;margin:0 auto;color:var(--ink)}
+.hanoi svg{width:100%;height:auto;display:block}
+.kits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px;margin:10px 0 16px}
+.kits h3{font-size:16px;font-weight:700;margin:0 0 4px}
+.kits ol{margin:0;padding-left:1.4em;font-size:16px}
+@media(max-width:480px){.kits{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="s4">
+  <h2><span>4</span>Math in a Box</h2>
+  <p class="go">Visit the site: <a href="https://mathinabox.org/">mathinabox.org</a></p>
+  <p>Math festivals are full of puzzles, games and surprising proofs, but children living in shelters rarely reach one. Math in a Box <a class="cite" href="#ref4">[4]</a> makes free kits for children experiencing homelessness in San Francisco, ages 7 to 12, designed for shelter life: no internet, no tutor, no classroom, not even a table. Each kit is a box the child keeps, with laser-cut birch plywood puzzles made at Sequoia Fabrica, an illustrated booklet that explains each game and then the mathematics behind it, and paper puzzles in a dry-erase sleeve.</p>
+  <div class="kits">
+    <div><h3>Kit 1: Puzzles and games</h3><ol id="k1"></ol></div>
+    <div><h3>Kit 2: Shapes and sequences</h3><ol id="k2"></ol></div>
+  </div>
+  <figure class="hanoi">
+    <svg viewBox="0 0 420 170" role="img" aria-label="Line drawing of a Tower of Hanoi, part-way solved">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="10" y="140" width="400" height="16"/>
+        <rect x="95" y="30" width="10" height="110"/><rect x="205" y="30" width="10" height="110"/><rect x="315" y="30" width="10" height="110"/>
+        <rect x="30" y="118" width="140" height="22" rx="6"/><rect x="45" y="96" width="110" height="22" rx="6"/>
+        <rect x="170" y="118" width="80" height="22" rx="6"/><rect x="290" y="118" width="60" height="22" rx="6"/>
+      </g>
+      <g stroke="currentColor" stroke-width=".8" opacity=".5"><path d="M10 148 H410"/></g>
+    </svg>
+    <figcaption><b>Figure 4.</b> Tower of Hanoi from Kit 1, part-way solved. Moving <i>n</i> discs takes 2<sup><i>n</i></sup> − 1 moves at minimum.</figcaption>
+  </figure>
+  <p>It is a Davidson Young Scholars Ambassador project, which I co-lead with curriculum lead Aria Krishnamoorthy, with Proof School as fiscal sponsor. It is supported by $3,000 in grants from the Youth Empowerment Fund and the Karma for Cara Foundation. The goal for 2026 is 100 kits, with 80 planned for five San Francisco organizations.</p>
+</section>
+
+<style>
+.acts{list-style:none;padding:0;margin:0}
+.acts li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;padding:3px 0}
+.sub{font-size:18px;font-weight:700;margin:22px 0 8px}
+.sub span{display:inline-block;width:2.4em}
+.refs{padding-left:0;list-style:none;font-size:16px}
+.refs li{display:grid;grid-template-columns:2.4em minmax(0,1fr);padding:3px 0}
+footer{margin-top:48px;text-align:center;font-size:14px;color:var(--mute)}
+</style>
+<section id="s5">
+  <h2><span>5</span>Activities</h2>
+  <h3 class="sub"><span>5.1</span>Recognition</h3>
+  <ul class="acts">
+    <li><span>2026</span><span>Silver Medal, International AI Innovation Olympiad Global Final, AI for Science</span></li>
+    <li><span>2026</span><span>MIT Sloan Sports Analytics Conference 2027, research papers competition: full-paper round</span></li>
+    <li><span>2026</span><span>MAA MathFest, Research in Motion poster session</span></li>
+  </ul>
+  <h3 class="sub"><span>5.2</span>Competitions</h3>
+  <ul class="acts">
+    <li><span>2026</span><span>BMT: distinguished honorable mention in Calculus and Discrete; 4th-place team</span></li>
+    <li><span>2025</span><span>BAMO 8: second place. ARML: 12th-place team. BmMT: first-place team</span></li>
+    <li><span>2023–25</span><span>MMT: first-place team. MATHCOUNTS: chapter first-place team</span></li>
+    <li><span>2023–26</span><span>AIME qualifier</span></li>
+    <li><span></span><span>USACO Gold Division. Virginia Tech High School Programming Contest: 6th-place team</span></li>
+  </ul>
+  <h3 class="sub"><span>5.3</span>Programs and service</h3>
+  <ul class="acts">
+    <li><span>2026</span><span>Ross Mathematics Program</span></li>
+    <li><span>2023</span><span>MathPath</span></li>
+    <li><span>2021–25</span><span>Campersand; teaching assistant for Generating Functions (2025)</span></li>
+    <li><span></span><span>Student coach, Proof School MATHCOUNTS club; co-founder, Proof School Cubing Club; Davidson Young Scholars Ambassador</span></li>
+  </ul>
+  <h3 class="sub"><span>5.4</span>Coursework</h3>
+  <p>Advanced mathematics at Proof School: Mathematical Cryptography, Model-Theoretic Logics, Complex Analysis, Stochastic Processes, Point-Set Topology, Non-Euclidean Geometry, Abstract Algebra, Multivariable Calculus, Number Theory III, Probabilistic Method, Finite Fields, Dynamics of Differential Equations, Game Theory and The Gamma Function. Programming in Python, C++ and Java.</p>
+</section>
+<section id="refs">
+  <h2>References</h2>
+  <ol class="refs">
+    <li id="ref1"><span>[1]</span><span>B. Y. Nam, <i>Powerful Numbers: An Investigation</i>, June 2026, revised December 2026. Preprint, <a href="https://hexagonmath.org/2612.04647v1">hexagon:2612.04647v1</a></span></li>
+    <li id="ref2"><span>[2]</span><span><i>Proof Playground</i>, <a href="https://proofplayground.org/">proofplayground.org</a></span></li>
+    <li id="ref3"><span>[3]</span><span>B. Nam, <i>Good Shots or Good Shooters?</i>, <a href="https://bnamm1.github.io/nba-shot-quality/">bnamm1.github.io/nba-shot-quality</a></span></li>
+    <li id="ref4"><span>[4]</span><span><i>Math in a Box</i>, <a href="https://mathinabox.org/">mathinabox.org</a>; contact hello@mathinabox.org</span></li>
+  </ol>
+</section>
+<footer>© 2026 Brandon Nam</footer>
+</main>
+
+<script>
+{
+  const sup = n => String(n).replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const fac = n => { const f = []; let m = n; for (let p = 2; p * p <= m; p++) { let e = 0; while (m % p === 0) { m /= p; e++; } if (e) f.push([p, e]); } if (m > 1) f.push([m, 1]); return f; };
+  const isP = n => n === 1 || fac(n).every(([, e]) => e >= 2);
+  const grid = document.getElementById('grid'), read = document.getElementById('read');
+  const cells = [];
+  for (let n = 1; n <= 125; n++) cells.push(`<button type="button" data-n="${n}" class="${isP(n) ? 'p' : ''}${n === 8 || n === 9 ? ' pair' : ''}" aria-label="${n}">${n}</button>`);
+  grid.innerHTML = cells.join('');
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    grid.querySelectorAll('.sel').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel');
+    const n = +b.dataset.n, f = fac(n);
+    let t;
+    if (n === 1) t = '1 is powerful by convention: it has no prime factors.';
+    else {
+      const once = f.filter(([, e]) => e === 1).map(([p]) => p);
+      t = `${n} = ${f.map(([p, e]) => p + (e > 1 ? sup(e) : '')).join(' · ')}. ` + (once.length ? `Not powerful: ${once.join(' and ')} ${once.length > 1 ? 'appear' : 'appears'} only once.` : (f.reduce((g, [, e]) => gcd(g, e), 0) > 1 ? 'Powerful, and a perfect power.' : 'Powerful, but not a perfect power.'));
+    }
+    read.textContent = t;
+  });
+
+  const spoe = [['Nikola Jokić', 294.2], ['Kevin Durant', 211.6], ['Shai Gilgeous-Alexander', 181.5], ['Payton Pritchard', 177.4], ['Zach LaVine', 167.9]];
+  document.getElementById('bars').innerHTML = spoe.map(([n, v]) => `<div class="bar"><span>${n}</span><i style="width:${(v / 294.2 * 78).toFixed(1)}%"><em>+${v}</em></i></div>`).join('');
+
+  const k1 = ['Tower of Hanoi', 'Hat Tiles', 'Chomp', 'Staircases', 'KenKen', 'Rectangles'];
+  const k2 = ['The Area of a Circle', 'Fibonacci Squares', 'Spectre Tiles', 'Tangrams', 'Gerrymandering', 'Yin Yang'];
+  document.getElementById('k1').innerHTML = k1.map(x => `<li>${x}</li>`).join('');
+  document.getElementById('k2').innerHTML = k2.map(x => `<li>${x}</li>`).join('');
+}
+</script>
+</body>
+</html>
