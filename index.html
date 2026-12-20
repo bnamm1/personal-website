@@ -142,12 +142,12 @@ figcaption b{font-weight:700}
 .bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}
 .bar i{display:block;height:20px;background:var(--ink);position:relative}
 .bar i em{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-style:normal;white-space:nowrap}
-@media(max-width:520px){.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}.bar i{max-width:80%}}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,7.5em) minmax(0,1fr)}.bar{--full:66%}}
 </style>
 <section id="s3">
   <h2><span>3</span>Good shots or good shooters?</h2>
   <p class="go">Explore the project: <a href="https://bnamm1.github.io/nba-shot-quality/">bnamm1.github.io/nba-shot-quality</a></p>
-  <p>When an NBA team scores, two things are at work: the shot it created and the player who took it. Using only free, public data on 2.51 million shots, I trained a gradient-boosted model (LightGBM) to estimate each shot's chance of going in from its location, type, timing and the opponent's past defense. A player's SPOE is the gap between the points they actually score and the points the model expects from the same shots <a class="cite" href="#ref3">[3]</a>.</p>
+  <p>When an NBA team scores, two things are at work: the shot it created and the player who took it. Using only free, public data on 2.73 million shots, I trained a gradient-boosted model (LightGBM) to estimate each shot's chance of going in from its location, type, timing and the opponent's past defense. A player's SPOE is the gap between the points they actually score and the points the model expects from the same shots <a class="cite" href="#ref3">[3]</a>.</p>
   <figure>
     <div class="scroll">
     <table class="auc">
@@ -160,12 +160,12 @@ figcaption b{font-weight:700}
       </tbody>
     </table>
     </div>
-    <figcaption><b>Table 1.</b> How well each model ranks makes above misses (0.5 is a coin flip, 1 is perfect). The main model leaves the shooter out on purpose: it should grade the shot, not the player.</figcaption>
+    <figcaption><b>Table 1.</b> How well each model ranks makes above misses in 2024–25 (0.5 is a coin flip, 1 is perfect). The main model leaves the shooter out on purpose: it should grade the shot, not the player.</figcaption>
   </figure>
-  <p>Two findings stand out. About 57% of the differences between shooters is lasting skill rather than luck, though a single season is usually too short to tell which is which. And expected wins built from both teams' shots account for about 42% of the spread in 2024–25 team records. The project won a Silver Medal at the 2026 International AI Innovation Olympiad Global Final (AI for Science) and advanced to the full-paper round of the 2027 MIT Sloan Sports Analytics Conference research papers competition.</p>
+  <p>Three findings stand out. The full model, trained only on 2024–25 shots, did about as well on 2025–26, a season it had never seen (AUC 0.664). About 57% of the differences between shooters is lasting skill rather than luck, though a single season is usually too short to tell which is which. And expected wins built from both teams' shots account for about 52% of the spread in 2025–26 team records. The 2025–26 results are newer than the submitted paper. The project won a Silver Medal at the 2026 International AI Innovation Olympiad Global Final (AI for Science) and advanced to the full-paper round of the 2027 MIT Sloan Sports Analytics Conference research papers competition.</p>
   <figure>
     <div class="bars" id="bars"></div>
-    <figcaption><b>Figure 3.</b> The five largest SPOE values of 2024–25, in points over the season.</figcaption>
+    <figcaption><b>Figure 3.</b> The five largest SPOE values of 2025–26, in points over the season.</figcaption>
   </figure>
 </section>
 
@@ -272,8 +272,8 @@ footer{margin-top:48px;text-align:center;font-size:14px;color:var(--mute)}
     read.textContent = t;
   });
 
-  const spoe = [['Nikola Jokić', 294.2], ['Kevin Durant', 211.6], ['Shai Gilgeous-Alexander', 181.5], ['Payton Pritchard', 177.4], ['Zach LaVine', 167.9]];
-  document.getElementById('bars').innerHTML = spoe.map(([n, v]) => `<div class="bar"><span>${n}</span><i style="width:${(v / 294.2 * 78).toFixed(1)}%"><em>+${v}</em></i></div>`).join('');
+  const spoe = [['Kevin Durant', 272.3], ['Nikola Jokić', 228.3], ['Shai Gilgeous-Alexander', 215.6], ['Luka Dončić', 207.9], ['Jamal Murray', 198.7]];
+  document.getElementById('bars').innerHTML = spoe.map(([n, v]) => `<div class="bar"><span>${n}</span><i style="width:calc(var(--full, 78%) * ${(v / 272.3).toFixed(4)})"><em>+${v}</em></i></div>`).join('');
 
   const k1 = ['Tower of Hanoi', 'Hat Tiles', 'Chomp', 'Staircases', 'KenKen', 'Rectangles'];
   const k2 = ['The Area of a Circle', 'Fibonacci Squares', 'Spectre Tiles', 'Tangrams', 'Gerrymandering', 'Yin Yang'];

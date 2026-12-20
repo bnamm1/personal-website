@@ -152,7 +152,7 @@ nav.idx a::before{content:"→ ";color:var(--red)}
 .bar i{display:block;height:24px;border:2px solid var(--ink);border-radius:3px 6px 4px 5px;background:repeating-linear-gradient(-45deg,var(--ink) 0 1.5px,transparent 1.5px 7px);position:relative}
 .bar i.top{border-color:var(--red);background:repeating-linear-gradient(-45deg,var(--red) 0 1.5px,transparent 1.5px 6px)}
 .bar em{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-family:Caveat,cursive;font-style:normal;font-size:21px;white-space:nowrap}
-@media(max-width:520px){.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr)}.bar i{max-width:70%}}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,6.5em) minmax(0,1fr)}.bar{--full:62%}}
 .award{font-family:Caveat,cursive;font-size:24px;color:var(--red);line-height:1.2;margin:10px 0 16px}
 </style>
 <section id="shots">
@@ -162,16 +162,16 @@ nav.idx a::before{content:"→ ";color:var(--red)}
     <div>
       <p>When an NBA team scores, is it the shot or the shooter? I trained a LightGBM model on free, public data to <mark>separate the shot from the shooter</mark>. It estimates each shot's chance of going in from its location, type, timing and the opponent's past defense. SPOE is how many more points a player scores than the model expects from the same shots.</p>
       <div class="stats">
-        <div><b>0.665</b><span>AUC, full model (location alone: 0.643)</span></div>
+        <div><b>0.665</b><span>AUC, full model (location alone: 0.643). On 2025–26, a season it had never seen: 0.664</span></div>
         <div><b>~57%</b><span>of the gap between shooters is lasting skill</span></div>
-        <div><b>~42%</b><span>of 2024–25 team win spread explained by shot-based expected wins</span></div>
-        <div><b>2.51M</b><span>shots in the data</span></div>
+        <div><b>~52%</b><span>of 2025–26 team win spread explained by shot-based expected wins</span></div>
+        <div><b>2.73M</b><span>shots in the data</span></div>
       </div>
       <p class="award">★ Silver Medal, IAI²O Global Final (AI for Science)<br>★ Full-paper round, MIT Sloan Sports Analytics Conference 2027</p>
       <a href="https://bnamm1.github.io/nba-shot-quality/">Explore the project site</a>
     </div>
     <figure class="chart" style="margin:0">
-      <h3>Best shot-makers, 2024–25 (SPOE)</h3>
+      <h3>Best shot-makers, 2025–26 (SPOE)</h3>
       <div id="bars"></div>
     </figure>
   </div>
@@ -293,8 +293,8 @@ footer small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-s
     const s = document.createElement('small'); s.textContent = sub; note.append(s);
   });
 
-  const spoe = [['Nikola Jokić', 294.2], ['Kevin Durant', 211.6], ['Shai Gilgeous-Alexander', 181.5], ['Payton Pritchard', 177.4], ['Zach LaVine', 167.9]];
-  document.getElementById('bars').innerHTML = spoe.map(([n, v], i) => `<div class="bar"><span>${n}</span><i class="${i ? '' : 'top'}" style="width:${(v / 294.2 * 76).toFixed(1)}%"><em>+${v}</em></i></div>`).join('');
+  const spoe = [['Kevin Durant', 272.3], ['Nikola Jokić', 228.3], ['Shai Gilgeous-Alexander', 215.6], ['Luka Dončić', 207.9], ['Jamal Murray', 198.7]];
+  document.getElementById('bars').innerHTML = spoe.map(([n, v], i) => `<div class="bar"><span>${n}</span><i class="${i ? '' : 'top'}" style="width:calc(var(--full, 76%) * ${(v / 272.3).toFixed(4)})"><em>+${v}</em></i></div>`).join('');
 
   const k1 = ['Tower of Hanoi', 'Hat Tiles', 'Chomp', 'Staircases', 'KenKen', 'Rectangles'];
   const k2 = ['Area of a Circle', 'Fibonacci Squares', 'Spectre Tiles', 'Tangrams', 'Gerrymandering', 'Yin Yang'];
