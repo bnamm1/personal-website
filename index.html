@@ -24,6 +24,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .cite{text-decoration:none}
 .cite:hover{text-decoration:underline}
 .refs li:target{background:var(--soft)}
+.fnref{line-height:0;font-size:.75em}
+.fnref a{text-decoration:none;padding:6px 5px 6px 2px}
+.fn{margin:40px 0 0;font-size:15px;text-align:left;hyphens:none}
+.fn::before{content:"";display:block;width:120px;border-top:1px solid var(--rule);margin-bottom:10px}
+.fn:target{background:var(--soft)}
 .env{margin:16px 0}
 .env b{font-weight:700}
 .env.it{font-style:italic}
@@ -62,7 +67,7 @@ figcaption b{font-weight:700}
 </header>
 <section class="abs" aria-label="Abstract">
   <h3>Abstract</h3>
-  <p>I am a student who likes problems that are simple to state and hard to crack. This page collects three of them: a theorem about three consecutive powerful numbers (§1), with Proof Playground as its interactive companion (§2); a model that separates good shots from good shooters in the NBA (§3); and Math in a Box, free math kits for children living in shelters (§4). Outside math I play basketball (four years of AAU), follow baseball statistics, solve cubes, play board games, read graphic novels and study Latin.</p>
+  <p>I am a student who likes problems that are simple to state and hard to crack.<sup class="fnref"><a id="fnref1" href="#fn1" aria-label="Footnote 1">1</a></sup> This page collects three of them: a theorem about three consecutive powerful numbers (§1), with Proof Playground as its interactive companion (§2); a model that separates good shots from good shooters in the NBA (§3); and Math in a Box, free math kits for children living in shelters (§4). Outside math I play basketball (four years of AAU), follow baseball statistics, solve cubes, play board games, read graphic novels and study Latin.</p>
   <nav class="toc" aria-label="Sections"><a href="#s1">§1 Powerful numbers</a><a href="#s2">§2 Proof Playground</a><a href="#s3">§3 Shot quality</a><a href="#s4">§4 Math in a Box</a><a href="#s5">§5 Activities</a><a href="#refs">References</a></nav>
 </section>
 
@@ -239,6 +244,7 @@ footer{margin-top:48px;text-align:center;font-size:14px;color:var(--mute)}
     <li id="ref4"><span>[4]</span><span><i>Math in a Box</i>, <a href="https://mathinabox.org/">mathinabox.org</a>; contact hello@mathinabox.org</span></li>
   </ol>
 </section>
+<p class="fn" id="fn1" role="note"><sup>1</sup> An early one, from January 2022: 8 of 24 donuts are raspberry, packed at random in 4 boxes of 6. If you open two boxes, what is the probability of getting at least two raspberry donuts? <a href="https://bnamm1.github.io/donuts/">Try it.</a> <a href="#fnref1" aria-label="Back to the text">↩</a></p>
 <footer>© 2026 Brandon Nam</footer>
 </main>
 
