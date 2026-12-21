@@ -64,8 +64,8 @@ nav.idx a::before{content:"→ ";color:var(--red)}
     <h1>Brandon Nam</h1>
     <svg class="squig" viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C40 2,70 16,110 8 S180 4,220 10 S300 14,337 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
     <div class="who">Student at Proof School · San Francisco</div>
-    <p class="lede">I like problems that are <mark>simple to state and hard to crack</mark>.<span class="hand" style="color:var(--red);font-size:26px;line-height:0" aria-hidden="true">*</span> This notebook has my projects: a theorem about powerful numbers; Proof Playground, interactive guides to proofs I find interesting, starting with my paper and the Riemann hypothesis; a model of NBA shot quality; and Math in a Box, free puzzle kits for kids living in shelters.</p>
-    <nav class="idx" aria-label="Sections"><a href="#research">powerful numbers</a><a href="#play">proof playground</a><a href="#shots">shot quality</a><a href="#box">math in a box</a><a href="#about">along the way</a></nav>
+    <p class="lede">I like problems that are <mark>simple to state and hard to crack</mark>.<span class="hand" style="color:var(--red);font-size:26px;line-height:0" aria-hidden="true">*</span> This notebook has my projects: a theorem about powerful numbers; Proof Playground, interactive guides to proofs I find interesting, starting with my paper and the Riemann hypothesis; a model of NBA shot quality; Math in a Box, free puzzle kits for kids living in shelters; and a model of how a disease spreads.</p>
+    <nav class="idx" aria-label="Sections"><a href="#research">powerful numbers</a><a href="#play">proof playground</a><a href="#shots">shot quality</a><a href="#box">math in a box</a><a href="#spread">disease spread</a><a href="#about">along the way</a></nav>
   </div>
   <figure style="margin:0">
     <div class="nums" id="nums" role="group" aria-label="The numbers 1 to 125, powerful ones circled"></div>
@@ -233,6 +233,28 @@ nav.idx a::before{content:"→ ";color:var(--red)}
 footer{margin-top:72px;font-family:Caveat,cursive;font-size:30px;color:var(--pen)}
 footer small{display:block;font-family:"Atkinson Hyperlegible",sans-serif;font-size:14px;color:var(--mute)}
 </style>
+<section id="spread">
+  <span class="date">May '26</span>
+  <h2>How does a disease spread?</h2>
+  <div class="two" style="margin-top:14px">
+    <div>
+      <p>A science project: a model of how a disease moves through a <mark>network of contacts</mark>. Each day, every sick person gets one chance to infect each contact, and longer time together means a bigger chance. Sick people recover and are then immune.</p>
+      <ul class="todo">
+        <li>Find the shortest path between any two people</li>
+        <li>See how far apart a network's people can be</li>
+        <li>Run up to 1,000 outbreaks: does it matter who gets sick first?</li>
+        <li>Watch one outbreak spread, day by day</li>
+      </ul>
+      <p style="font-size:15px;color:var(--mute)">The original used real contacts, so the public version runs on a made-up network of 120 people. It shows how a network's shape affects spread, not a forecast.</p>
+      <a href="https://bnamm1.github.io/disease-modeling-public/">Try the model</a>
+    </div>
+    <div>
+      <div class="thm"><b>Chance of passing it on, per day</b><p class="eq"><i>p</i> = 1 − (1 − <i>β</i>)<sup><i>w</i> / <i>w</i><sub>max</sub></sup></p><p style="margin:0;font-size:15px"><i>w</i> = minutes together, <i>w</i><sub>max</sub> = 90</p></div>
+      <p class="margin-note">A 90-minute contact passes it on with chance β. Shorter ones, less.</p>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <span class="date">so far</span>
   <h2>Along the way</h2>

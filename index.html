@@ -67,8 +67,8 @@ figcaption b{font-weight:700}
 </header>
 <section class="abs" aria-label="Abstract">
   <h3>Abstract</h3>
-  <p>I am a student who likes problems that are simple to state and hard to crack.<sup class="fnref"><a id="fnref1" href="#fn1" aria-label="Footnote 1">1</a></sup> This page collects my projects: a theorem about three consecutive powerful numbers (§1); Proof Playground, interactive guides to proofs I find interesting, starting with my own paper and the Riemann hypothesis (§2); a model that separates good shots from good shooters in the NBA (§3); and Math in a Box, free math kits for children living in shelters (§4). Outside math I play basketball (four years of AAU), follow baseball statistics, solve cubes, play board games, read books and study Latin.</p>
-  <nav class="toc" aria-label="Sections"><a href="#s1">§1 Powerful numbers</a><a href="#s2">§2 Proof Playground</a><a href="#s3">§3 Shot quality</a><a href="#s4">§4 Math in a Box</a><a href="#s5">§5 Activities</a><a href="#refs">References</a></nav>
+  <p>I am a student who likes problems that are simple to state and hard to crack.<sup class="fnref"><a id="fnref1" href="#fn1" aria-label="Footnote 1">1</a></sup> This page collects my projects: a theorem about three consecutive powerful numbers (§1); Proof Playground, interactive guides to proofs I find interesting, starting with my own paper and the Riemann hypothesis (§2); a model that separates good shots from good shooters in the NBA (§3); Math in a Box, free math kits for children living in shelters (§4); and a model of how a disease spreads through a network of contacts (§5). Outside math I play basketball (four years of AAU), follow baseball statistics, solve cubes, play board games, read books and study Latin.</p>
+  <nav class="toc" aria-label="Sections"><a href="#s1">§1 Powerful numbers</a><a href="#s2">§2 Proof Playground</a><a href="#s3">§3 Shot quality</a><a href="#s4">§4 Math in a Box</a><a href="#s5">§5 Disease spread</a><a href="#s6">§6 Activities</a><a href="#refs">References</a></nav>
 </section>
 
 <style>
@@ -210,14 +210,23 @@ figcaption b{font-weight:700}
 footer{margin-top:48px;text-align:center;font-size:14px;color:var(--mute)}
 </style>
 <section id="s5">
-  <h2><span>5</span>Activities</h2>
-  <h3 class="sub"><span>5.1</span>Recognition</h3>
+  <h2><span>5</span>Disease spread on a network</h2>
+  <p class="go">Try it: <a href="https://bnamm1.github.io/disease-modeling-public/">bnamm1.github.io/disease-modeling-public</a></p>
+  <p>For a science project in May 2026, I modeled how a disease moves through a network of contacts <a class="cite" href="#ref5">[5]</a>. Each day, every infected person gets one chance to infect each contact, and the chance depends on how many minutes <i>w</i> they spend together:</p>
+  <p style="text-align:center;font-size:18px" class="scroll"><i>p</i> = 1 − (1 − <i>β</i>)<sup><i>w</i> / <i>w</i><sub>max</sub></sup></p>
+  <p>Here <i>w</i><sub>max</sub> is the longest contact (90 minutes), so a full-length contact passes the disease with probability <i>β</i>. Infected people recover with probability <i>γ</i> each day and are then immune. The interactive version finds the shortest path between any two people and the network's diameter, runs up to 1,000 random outbreaks from each of two first cases to ask whether it matters who gets sick first, and plays single outbreaks day by day.</p>
+  <p class="env"><b>Remark 5.1.</b> The original project used real contacts, so the public version runs on a made-up network of 120 people and 237 connections. Its results show how the shape of a network affects spread. They are not a forecast for any real community.</p>
+</section>
+
+<section id="s6">
+  <h2><span>6</span>Activities</h2>
+  <h3 class="sub"><span>6.1</span>Recognition</h3>
   <ul class="acts">
     <li><span>2026</span><span>Silver Medal, International AI Innovation Olympiad Global Final, AI for Science</span></li>
     <li><span>2026</span><span>MIT Sloan Sports Analytics Conference 2027, research papers competition: full-paper round</span></li>
     <li><span>2026</span><span>MAA MathFest, Research in Motion poster session</span></li>
   </ul>
-  <h3 class="sub"><span>5.2</span>Competitions</h3>
+  <h3 class="sub"><span>6.2</span>Competitions</h3>
   <ul class="acts">
     <li><span>2026</span><span>BMT: distinguished honorable mention in Calculus and Discrete; 4th-place team</span></li>
     <li><span>2025</span><span>BAMO 8: second place. ARML: 12th-place team. BmMT: first-place team</span></li>
@@ -225,14 +234,14 @@ footer{margin-top:48px;text-align:center;font-size:14px;color:var(--mute)}
     <li><span>2023–26</span><span>AIME: scored 9 (2026), 11 (2025) and 10 (2024); also qualified in 2023</span></li>
     <li><span></span><span>USACO Gold Division. Virginia Tech High School Programming Contest: 6th-place team</span></li>
   </ul>
-  <h3 class="sub"><span>5.3</span>Programs and service</h3>
+  <h3 class="sub"><span>6.3</span>Programs and service</h3>
   <ul class="acts">
     <li><span>2026</span><span>Ross Mathematics Program</span></li>
     <li><span>2023</span><span>MathPath</span></li>
     <li><span>2021–25</span><span>Campersand; teaching assistant for Generating Functions (2025)</span></li>
     <li><span></span><span>Student coach, Proof School MATHCOUNTS club; co-founder, Proof School Cubing Club; Davidson Young Scholars Ambassador</span></li>
   </ul>
-  <h3 class="sub"><span>5.4</span>Coursework</h3>
+  <h3 class="sub"><span>6.4</span>Coursework</h3>
   <p>Advanced mathematics at Proof School: Mathematical Cryptography, Model-Theoretic Logics, Complex Analysis, Stochastic Processes, Point-Set Topology, Non-Euclidean Geometry, Abstract Algebra, Multivariable Calculus, Number Theory III, Probabilistic Method, Finite Fields, Dynamics of Differential Equations, Game Theory and The Gamma Function. Programming in Python, C++ and Java.</p>
 </section>
 <section id="refs">
@@ -242,6 +251,7 @@ footer{margin-top:48px;text-align:center;font-size:14px;color:var(--mute)}
     <li id="ref2"><span>[2]</span><span><i>Proof Playground</i>, <a href="https://proofplayground.org/">proofplayground.org</a></span></li>
     <li id="ref3"><span>[3]</span><span>B. Nam, <i>Good Shots or Good Shooters?</i>, <a href="https://bnamm1.github.io/nba-shot-quality/">bnamm1.github.io/nba-shot-quality</a></span></li>
     <li id="ref4"><span>[4]</span><span><i>Math in a Box</i>, <a href="https://mathinabox.org/">mathinabox.org</a>; contact hello@mathinabox.org</span></li>
+    <li id="ref5"><span>[5]</span><span>B. Nam, <i>Interactive Disease Spread Model</i>, May 2026, <a href="https://bnamm1.github.io/disease-modeling-public/">bnamm1.github.io/disease-modeling-public</a></span></li>
   </ol>
 </section>
 <p class="fn" id="fn1" role="note"><sup>1</sup> Two early ones. In third grade (May 2020), I wrote a paper on the Monty Hall problem: <a href="https://bnamm1.github.io/monty-hall/">pick a door</a>. In January 2022, over a box of donuts, I asked: if 8 of 24 donuts are raspberry, packed at random in 4 boxes of 6, and you open two boxes, what is the probability of getting at least two raspberry donuts? <a href="https://bnamm1.github.io/donuts/">Try it.</a> <a href="#fnref1" aria-label="Back to the text">↩</a></p>
